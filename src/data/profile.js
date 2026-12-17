@@ -34,6 +34,7 @@ export const profile = {
   people: [
     { name: 'Xiaodan Liang', url: 'https://www.cs.cmu.edu/~xiaodan1/' },
     { name: 'Ming-Hsuan Yang', url: 'https://scholar.google.com/citations?user=p9-ohHsAAAAJ&hl=en&oi=ao' },
+    { name: 'Jing Liao', url: 'https://scholar.google.com/citations?hl=zh-CN&user=3s9f9VIAAAAJ' },
   ],
   affiliations: [
     { name: 'Tencent ARC Lab', url: 'https://arc.tencent.com/' },
@@ -184,7 +185,7 @@ export const education = [
     role: 'MPhil in Computer Science',
     period: '2025 - 2027 (expected)',
     image: '/images/Schools/CityUHK.png',
-    people: [{ role: 'Supervisor', name: 'Jing Liao', url: 'https://scholar.google.com/citations?user=3s9f9VIAAAAJ&hl/' }],
+    people: [{ role: 'Supervisor', name: 'Jing Liao', url: 'https://scholar.google.com/citations?hl=zh-CN&user=3s9f9VIAAAAJ' }],
   },
   {
     id: 'sysu',

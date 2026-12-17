@@ -77,6 +77,7 @@ assert.ok(!newAbout.join(' ').includes('Ming-Hsuan Yang'), 'Remove the retired b
 assert.deepEqual(strongText(newAboutMarkup[0]), [`${profile.name} (${profile.nameCn})`], 'Emphasize the name');
 assert.deepEqual(strongText(newAboutMarkup[1]), ['video reasoning and generation'], 'Emphasize the research focus');
 assert.deepEqual(anchors(newAboutMarkup[0]), [
+  { text: 'Jing Liao', href: profile.people[2].url },
   { text: 'Xiaodan Liang', href: profile.people[0].url },
   { text: 'Tencent ARC Lab', href: profile.affiliations[0].url },
 ], 'Preserve the intended alumni and mentor links');
