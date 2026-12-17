@@ -20,8 +20,8 @@ export const profile = {
   tagline: 'Interactive AI. Video reasoning & generation.',
   researchInterests: ['Interactive AI', 'Video reasoning', 'Video generation', 'Foundation models'],
   bio: [
-    "My name is Junhao Cheng (程钧豪), currently an MPhil student at CityUHK. I received my bachelor's degree from Sun Yat-sen University (SYSU) in 2025, where I was fortunate to be supervised by Prof. Xiaodan Liang. And I spent a wonderful year as a research intern at Tencent ARC Lab. I also had the opportunity to work with Prof. Ming-Hsuan Yang.",
-    'I am currently a research intern at the Kuaishou Kling team. My research interests lie in Interactive AI, particularly foundation models and novel applications for video reasoning and generation.',
+    "My name is Junhao Cheng (程钧豪), currently an MPhil student at CityUHK, supervised by Prof. Jing Liao. I received my bachelor's degree from Sun Yat-sen University (SYSU) in 2025, where I was fortunate to be supervised by Prof. Xiaodan Liang. I also spent a wonderful year as a research intern at Tencent ARC Lab.",
+    "I am currently a research intern on the Kling AI team, working on foundation models and novel applications for video reasoning and generation.",
   ],
   // This availability statement is retained from the source homepage.
   opportunity: 'I am currently seeking Industry Roles or Startup Opportunities (graduating Fall 2027). I’d be happy to connect via WeChat or Email.',
@@ -37,7 +37,7 @@ export const profile = {
   ],
   affiliations: [
     { name: 'Tencent ARC Lab', url: 'https://arc.tencent.com/' },
-    { name: 'Kuaishou Kling team', url: 'https://app.klingai.com/cn/en' },
+    { name: 'Kling AI team', url: 'https://app.klingai.com/cn/en' },
   ],
 };
 

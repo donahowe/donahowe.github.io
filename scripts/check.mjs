@@ -65,19 +65,24 @@ const anchors = source => [...source.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
   .map(([, attrs, content]) => ({ text: visibleText(content), href: attributes(attrs).href }));
 const paragraphs = source => [...source.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(match => match[1]);
 const oldPage = legacy.toString('utf8');
-const oldAboutMarkup = [...oldPage.matchAll(/<p class="about-text">([\s\S]*?)<\/p>/g)].map(match => match[1]);
-const oldAbout = oldAboutMarkup.map(visibleText);
 const main = findElement(html, tag => tag === 'main', 'main');
 const hero = elementById(main.inner, 'top', 'section');
 const biography = findElement(hero.inner, (_, attrs) => attrs['data-content'] === 'biography', 'hero biography');
 const newAboutMarkup = paragraphs(biography.inner);
 const newAbout = newAboutMarkup.map(visibleText);
-assert.deepEqual(newAbout, oldAbout, 'Keep both original biography paragraphs verbatim');
-assert.deepEqual(profile.bio, oldAbout, 'Profile data and rendered biography must agree');
-for (let index = 0; index < oldAboutMarkup.length; index++) {
-  assert.deepEqual(strongText(newAboutMarkup[index]), strongText(oldAboutMarkup[index]), `Keep the original emphasis in biography paragraph ${index + 1}`);
-  assert.deepEqual(anchors(newAboutMarkup[index]), anchors(oldAboutMarkup[index]), `Keep the original biography links in paragraph ${index + 1}`);
-}
+assert.equal(newAboutMarkup.length, 2, 'Keep both biography paragraphs');
+assert.deepEqual(newAbout, profile.bio, 'Profile data and rendered biography must agree');
+assert.ok(newAbout[0].includes('supervised by Prof. Jing Liao'), 'Include the MPhil supervisor');
+assert.ok(!newAbout.join(' ').includes('Ming-Hsuan Yang'), 'Remove the retired biography mention');
+assert.deepEqual(strongText(newAboutMarkup[0]), [`${profile.name} (${profile.nameCn})`], 'Emphasize the name');
+assert.deepEqual(strongText(newAboutMarkup[1]), ['video reasoning and generation'], 'Emphasize the research focus');
+assert.deepEqual(anchors(newAboutMarkup[0]), [
+  { text: 'Xiaodan Liang', href: profile.people[0].url },
+  { text: 'Tencent ARC Lab', href: profile.affiliations[0].url },
+], 'Preserve the intended alumni and mentor links');
+assert.deepEqual(anchors(newAboutMarkup[1]), [
+  { text: 'Kling AI team', href: profile.affiliations[1].url },
+], 'Link the current research team');
 const oldOpportunityMarkup = oldPage.match(/<div class="highlight-box">\s*<p>([\s\S]*?)<\/p>/)[1];
 const oldOpportunity = visibleText(oldOpportunityMarkup);
 const opportunity = findElement(hero.inner, (_, attrs) => attrs['data-content'] === 'opportunity', 'hero availability statement');
@@ -200,6 +205,7 @@ const renderedPaperIds = [...publicationDeck.inner.matchAll(/<article\b[^>]*\bid
 assert.deepEqual(renderedPaperIds, publications.map(paper => `paper-${paper.id}`), 'Render each publication once in the original data order');
 const currentLinkTargets = new Set(anchors(html).map(link => link.href));
 for (const link of anchors(oldPage).filter(link => /^(https?:|mailto:)/.test(link.href ?? ''))) {
+  if (link.href === profile.people[1].url) continue; // Intentionally removed from the revised biography.
   assert.ok(currentLinkTargets.has(link.href), `Keep original public link: ${link.href}`);
 }
 

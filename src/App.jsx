@@ -29,8 +29,8 @@ function StaticPortrait() {
 
 function Biography() {
   return <div className="about-text" data-content="biography">
-    <p>My name is <strong>Junhao Cheng (程钧豪)</strong>, currently an MPhil student at CityUHK. I received my bachelor's degree from Sun Yat-sen University (SYSU) in 2025, where I was fortunate to be supervised by Prof. <ExternalLink href={profile.people[0].url}>Xiaodan Liang</ExternalLink>. And I spent a wonderful year as a research intern at <ExternalLink href={profile.affiliations[0].url}>Tencent ARC Lab</ExternalLink>. I also had the opportunity to work with Prof. <ExternalLink href={profile.people[1].url}>Ming-Hsuan Yang</ExternalLink>.</p>
-    <p>I am currently a research intern at the <ExternalLink href={profile.affiliations[1].url}>Kuaishou Kling team</ExternalLink>. My research interests lie in <strong>Interactive AI</strong>, particularly foundation models and novel applications for <strong>video reasoning and generation</strong>.</p>
+    <p>My name is <strong>Junhao Cheng (程钧豪)</strong>, currently an MPhil student at CityUHK, supervised by Prof. Jing Liao. I received my bachelor's degree from Sun Yat-sen University (SYSU) in 2025, where I was fortunate to be supervised by Prof. <ExternalLink href={profile.people[0].url}>Xiaodan Liang</ExternalLink>. I also spent a wonderful year as a research intern at <ExternalLink href={profile.affiliations[0].url}>Tencent ARC Lab</ExternalLink>.</p>
+    <p>I am currently a research intern on the <ExternalLink href={profile.affiliations[1].url}>Kling AI team</ExternalLink>, working on foundation models and novel applications for <strong>video reasoning and generation</strong>.</p>
   </div>;
 }
 
